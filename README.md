@@ -1,1 +1,1 @@
-FINAL PWA package. Upload index.html, manifest.webmanifest, sw.js, icon.svg to GitHub Pages root.
+PWA v3.1 for Nadija. Upload index.html, manifest.webmanifest, sw.js, icon.svg to GitHub Pages root.

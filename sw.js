@@ -1,4 +1,4 @@
-const CACHE='a2max-v4-final';
+const CACHE='a2max-v31-nadija';
 const ASSETS=['./','./index.html','./manifest.webmanifest','./icon.svg'];
 
 self.addEventListener('install', event => {
@@ -18,7 +18,6 @@ self.addEventListener('fetch', event => {
   const req = event.request;
   const url = new URL(req.url);
 
-  // Network-first for HTML/navigation, so GitHub Pages updates show immediately.
   if (req.mode === 'navigate' || url.pathname.endsWith('/') || url.pathname.endsWith('/index.html')) {
     event.respondWith(
       fetch(req).then(res => {
@@ -30,6 +29,5 @@ self.addEventListener('fetch', event => {
     return;
   }
 
-  // Cache-first for static app files.
   event.respondWith(caches.match(req).then(res => res || fetch(req)));
 });
