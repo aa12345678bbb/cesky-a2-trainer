@@ -1,7 +1,8 @@
 {
   "name": "Čeština A2 MAX Trainer",
   "short_name": "A2 Czech",
-  "start_url": "./",
+  "start_url": "./?v=final",
+  "scope": "./",
   "display": "standalone",
   "background_color": "#eef3f8",
   "theme_color": "#175cff",

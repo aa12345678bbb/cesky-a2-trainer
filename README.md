@@ -1,1 +1,1 @@
-Upload all files to GitHub Pages root: index.html, manifest.webmanifest, sw.js, icon.svg
+FINAL PWA package. Upload index.html, manifest.webmanifest, sw.js, icon.svg to GitHub Pages root.
