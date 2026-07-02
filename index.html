@@ -1,0 +1,833 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Čeština A2 Trainer — Trvalý pobyt</title>
+  <style>
+:root {
+  --bg: #f4f6f8;
+  --card: #ffffff;
+  --text: #17202a;
+  --muted: #667085;
+  --line: #e6e9ee;
+  --accent: #1f5eff;
+  --accent-dark: #1749c8;
+  --good: #0f8a4b;
+  --bad: #b42318;
+  --soft: #eef3ff;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.topbar {
+  padding: 18px 18px 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  max-width: 980px;
+  margin: 0 auto;
+}
+
+.eyebrow {
+  margin: 0 0 4px;
+  color: var(--accent);
+  font-weight: 700;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  font-size: 12px;
+}
+
+h1, h2, h3, p { margin-top: 0; }
+
+h1 {
+  margin-bottom: 0;
+  font-size: 28px;
+  line-height: 1.05;
+}
+
+main {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 8px 14px 30px;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  padding: 18px;
+  box-shadow: 0 8px 26px rgba(15, 23, 42, .05);
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 14px;
+  align-items: center;
+}
+
+.hero p {
+  color: var(--muted);
+  margin-bottom: 0;
+}
+
+.scorebox {
+  width: 118px;
+  height: 118px;
+  border-radius: 24px;
+  background: var(--soft);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.scorebox span {
+  font-size: 30px;
+  font-weight: 800;
+  color: var(--accent);
+}
+
+.scorebox small {
+  color: var(--muted);
+  text-align: center;
+}
+
+.tabs {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+  margin: 14px 0;
+}
+
+.tab, button {
+  border: none;
+  border-radius: 14px;
+  padding: 12px 10px;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.tab {
+  background: #fff;
+  color: var(--muted);
+  border: 1px solid var(--line);
+}
+
+.tab.active {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+}
+
+.view { display: none; }
+.view.active { display: block; }
+
+.section-title {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.section-title h2 { margin-bottom: 0; }
+
+.badge {
+  background: var(--soft);
+  color: var(--accent);
+  padding: 7px 10px;
+  border-radius: 999px;
+  font-weight: 800;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.primary-btn {
+  background: var(--accent);
+  color: #fff;
+}
+
+.primary-btn:hover { background: var(--accent-dark); }
+
+.secondary-btn {
+  background: #e8f5ee;
+  color: var(--good);
+}
+
+.ghost-btn {
+  background: #fff;
+  color: var(--text);
+  border: 1px solid var(--line);
+}
+
+.btn-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+
+.plan-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 14px;
+}
+
+.plan-list li {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.plan-list b {
+  display: block;
+  margin-bottom: 4px;
+}
+
+.plan-list span {
+  color: var(--muted);
+}
+
+.flashcard {
+  min-height: 230px;
+  border: 1px dashed #b7c6ff;
+  border-radius: 20px;
+  background: linear-gradient(160deg, #f8fbff, #ffffff);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.label {
+  color: var(--muted);
+  font-size: 12px;
+  margin-bottom: 5px;
+  text-transform: uppercase;
+  font-weight: 800;
+  letter-spacing: .05em;
+}
+
+.flashcard h3 {
+  font-size: 28px;
+  margin-bottom: 18px;
+}
+
+.muted-answer {
+  color: #98a2b3;
+}
+
+.question {
+  font-size: 20px;
+  font-weight: 750;
+  line-height: 1.35;
+}
+
+.options {
+  display: grid;
+  gap: 10px;
+}
+
+.option {
+  width: 100%;
+  text-align: left;
+  background: #fff;
+  border: 1px solid var(--line);
+  color: var(--text);
+  font-weight: 650;
+}
+
+.option.correct {
+  border-color: var(--good);
+  background: #e8f5ee;
+  color: var(--good);
+}
+
+.option.wrong {
+  border-color: var(--bad);
+  background: #fff0ed;
+  color: var(--bad);
+}
+
+.feedback {
+  min-height: 24px;
+  margin-top: 12px;
+  font-weight: 750;
+}
+
+.feedback.good { color: var(--good); }
+.feedback.bad { color: var(--bad); }
+
+textarea {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 14px;
+  font-size: 16px;
+  resize: vertical;
+  outline: none;
+}
+
+textarea:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px rgba(31, 94, 255, .10);
+}
+
+.stats {
+  display: flex;
+  justify-content: space-between;
+  color: var(--muted);
+  margin: 8px 0 12px;
+  gap: 10px;
+}
+
+.hint-box, .answer-example {
+  background: #fbfcff;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 13px;
+  color: #344054;
+  margin: 10px 0;
+}
+
+footer {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 0 14px 24px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+@media (max-width: 680px) {
+  .hero {
+    grid-template-columns: 1fr;
+  }
+
+  .scorebox {
+    width: 100%;
+    height: auto;
+    padding: 18px;
+  }
+
+  .tabs {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  h1 { font-size: 24px; }
+  .question { font-size: 18px; }
+}
+
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <p class="eyebrow">A2 • Trvalý pobyt</p>
+      <h1>Čeština A2 Trainer</h1>
+    </div>
+    <button id="resetBtn" class="ghost-btn" title="Очистити прогрес">Reset</button>
+  </header>
+
+  <main>
+    <section class="hero card">
+      <div>
+        <h2>Маленький тренажер для підготовки</h2>
+        <p>Слова, тести, письмо і говоріння у форматі A2. Прогрес зберігається у браузері.</p>
+      </div>
+      <div class="scorebox">
+        <span id="progressPercent">0%</span>
+        <small>загальний прогрес</small>
+      </div>
+    </section>
+
+    <nav class="tabs" aria-label="Навігація">
+      <button class="tab active" data-view="daily">День</button>
+      <button class="tab" data-view="words">Слова</button>
+      <button class="tab" data-view="quiz">Тест</button>
+      <button class="tab" data-view="writing">Письмо</button>
+      <button class="tab" data-view="speaking">Говоріння</button>
+    </nav>
+
+    <section id="daily" class="view active">
+      <div class="card">
+        <div class="section-title">
+          <h2>План на сьогодні</h2>
+          <span id="dayBadge" class="badge">Day 1</span>
+        </div>
+        <div id="dailyPlan"></div>
+        <button id="completeDayBtn" class="primary-btn">Позначити день виконаним</button>
+      </div>
+    </section>
+
+    <section id="words" class="view">
+      <div class="card">
+        <div class="section-title">
+          <h2>Картки слів</h2>
+          <span id="wordCounter" class="badge"></span>
+        </div>
+        <div class="flashcard" id="flashcard">
+          <p class="label">Česky</p>
+          <h3 id="wordCz"></h3>
+          <p class="label">Українською</p>
+          <h3 id="wordUa" class="muted-answer">Натисни “Показати”</h3>
+        </div>
+        <div class="btn-row">
+          <button id="showWordBtn" class="secondary-btn">Показати</button>
+          <button id="knownWordBtn" class="primary-btn">Знаю</button>
+          <button id="nextWordBtn" class="ghost-btn">Далі</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="quiz" class="view">
+      <div class="card">
+        <div class="section-title">
+          <h2>Міні-тест</h2>
+          <span id="quizScore" class="badge">0/0</span>
+        </div>
+        <p id="quizQuestion" class="question"></p>
+        <div id="quizOptions" class="options"></div>
+        <p id="quizFeedback" class="feedback"></p>
+        <button id="nextQuizBtn" class="primary-btn">Наступне питання</button>
+      </div>
+    </section>
+
+    <section id="writing" class="view">
+      <div class="card">
+        <div class="section-title">
+          <h2>Psaní</h2>
+          <span class="badge">A2</span>
+        </div>
+        <p id="writingPrompt" class="question"></p>
+        <textarea id="writingText" rows="8" placeholder="Напиши відповідь чеською..."></textarea>
+        <div class="stats">
+          <span>Слів: <b id="wordCount">0</b></span>
+          <span id="writingRule">Мінімум: 10 слів</span>
+        </div>
+        <div class="hint-box">
+          <b>Памʼятка:</b> пиши простими реченнями. У кожному реченні має бути дієслово: jsem, mám, bydlím, pracuji, potřebuji, chtěl bych.
+        </div>
+        <div class="btn-row">
+          <button id="checkWritingBtn" class="primary-btn">Перевірити мінімум</button>
+          <button id="nextWritingBtn" class="ghost-btn">Інше завдання</button>
+        </div>
+        <p id="writingFeedback" class="feedback"></p>
+      </div>
+    </section>
+
+    <section id="speaking" class="view">
+      <div class="card">
+        <div class="section-title">
+          <h2>Mluvení</h2>
+          <span class="badge">15 хв</span>
+        </div>
+        <p class="question" id="speakingQuestion"></p>
+        <div class="hint-box">
+          <b>Формула відповіді:</b> 2 прості речення. Не відповідай одним словом.
+        </div>
+        <div class="answer-example">
+          <p class="label">Приклад відповіді</p>
+          <p id="speakingExample"></p>
+        </div>
+        <div class="btn-row">
+          <button id="nextSpeakingBtn" class="primary-btn">Наступне питання</button>
+          <button id="markSpeakingBtn" class="secondary-btn">Відповів уголос</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Навчальний MVP. Працює офлайн після відкриття файлу. Дані зберігаються у localStorage.</p>
+  </footer>
+
+  <script>
+const WORDS = [
+  {cz:"bydlet", ua:"жити / проживати"},
+  {cz:"pracovat", ua:"працювати"},
+  {cz:"zaměstnání", ua:"робота / зайнятість"},
+  {cz:"rodina", ua:"сімʼя"},
+  {cz:"manželka", ua:"дружина"},
+  {cz:"dítě", ua:"дитина"},
+  {cz:"byt", ua:"квартира"},
+  {cz:"nájem", ua:"оренда / орендна плата"},
+  {cz:"úřad", ua:"державна установа"},
+  {cz:"lékař", ua:"лікар"},
+  {cz:"objednat se", ua:"записатися"},
+  {cz:"zastávka", ua:"зупинка"},
+  {cz:"nádraží", ua:"вокзал"},
+  {cz:"jízdenka", ua:"квиток"},
+  {cz:"pojištění", ua:"страхування"},
+  {cz:"potvrzení", ua:"підтвердження"},
+  {cz:"žádost", ua:"заява"},
+  {cz:"formulář", ua:"формуляр"},
+  {cz:"mluvit česky", ua:"говорити чеською"},
+  {cz:"rozumět", ua:"розуміти"},
+  {cz:"potřebovat", ua:"потребувати"},
+  {cz:"chtěl bych", ua:"я хотів би"},
+  {cz:"zaplatit", ua:"заплатити"},
+  {cz:"hotově", ua:"готівкою"},
+  {cz:"kartou", ua:"карткою"},
+  {cz:"dovolená", ua:"відпустка"},
+  {cz:"volný čas", ua:"вільний час"},
+  {cz:"nemocnice", ua:"лікарня"},
+  {cz:"horečka", ua:"температура"},
+  {cz:"bolest", ua:"біль"}
+];
+
+const QUIZ = [
+  {
+    q:"Що означає «Bydlím v Berouně»?",
+    options:["Я працюю в Бероуні","Я живу в Бероуні","Я їду до Бероуна"],
+    answer:1,
+    explain:"Bydlím = я живу."
+  },
+  {
+    q:"Яке речення правильне для A2?",
+    options:["Já bydlet Praha.","Bydlím v Praze.","Bydlím Praha v."],
+    answer:1,
+    explain:"Правильно: Bydlím v Praze."
+  },
+  {
+    q:"Як сказати: «Я хочу записатися до лікаря»?",
+    options:["Chtěl bych se objednat k lékaři.","Chci lékař objednat.","Já lékař potřebuji se."],
+    answer:0,
+    explain:"Chtěl bych se objednat k lékaři = ввічлива форма."
+  },
+  {
+    q:"Що означає «úřad»?",
+    options:["магазин","державна установа","вокзал"],
+    answer:1,
+    explain:"Úřad = державна установа."
+  },
+  {
+    q:"Яка відповідь краща на питання «Kde pracujete?»",
+    options:["Práce.","Pracuji v České republice. Začínám ráno.","Ano."],
+    answer:1,
+    explain:"На говорінні треба відповідати повним реченням."
+  },
+  {
+    q:"Скільки мінімально слів має мати e-mail у письмі A2?",
+    options:["10","25","35"],
+    answer:2,
+    explain:"E-mail має мати мінімум 35 слів."
+  }
+];
+
+const WRITING = [
+  {
+    type:"form",
+    min:10,
+    prompt:"Formulář: Jak jste se učil/a česky? Напиши мінімум 10 слів."
+  },
+  {
+    type:"form",
+    min:10,
+    prompt:"Formulář: Proč se hlásíte do kurzu češtiny? Напиши мінімум 10 слів."
+  },
+  {
+    type:"form",
+    min:10,
+    prompt:"Formulář: Kde nejčastěji mluvíte česky? Напиши мінімум 10 слів."
+  },
+  {
+    type:"email",
+    min:35,
+    prompt:"E-mail: Напиши в ресторан і зарезервуй стіл на суботу для 4 людей. Вкажи причину, час, їжу/напої. Мінімум 35 слів."
+  },
+  {
+    type:"email",
+    min:35,
+    prompt:"E-mail: Напиши лікарю, що хочеш записатися на прийом. Вкажи проблему, день і попроси відповідь. Мінімум 35 слів."
+  }
+];
+
+const SPEAKING = [
+  {
+    q:"Kde bydlíte a s kým bydlíte?",
+    ex:"Bydlím v Berouně, nedaleko Prahy. Bydlím tam s manželkou a dítětem."
+  },
+  {
+    q:"Kde pracujete?",
+    ex:"Pracuji v České republice. Moje práce je fyzická a začínám brzy ráno."
+  },
+  {
+    q:"Proč se učíte česky?",
+    ex:"Učím se česky, protože potřebuji mluvit v práci, na úřadě a u lékaře."
+  },
+  {
+    q:"Co rád jíte?",
+    ex:"Rád jím maso, brambory a salát. Doma často vaříme jednoduché jídlo."
+  },
+  {
+    q:"Jak jezdíte do práce?",
+    ex:"Do práce jezdím autem. Cesta trvá asi třicet minut."
+  },
+  {
+    q:"Co jste dělal včera večer?",
+    ex:"Včera večer jsem byl doma. Učil jsem se česky a potom jsem odpočíval."
+  },
+  {
+    q:"Kam pojedete příští víkend?",
+    ex:"Příští víkend pojedu s rodinou do Prahy. Chceme jít na procházku."
+  }
+];
+
+const DAILY = [
+  {
+    title:"День 1 — база про себе",
+    tasks:[
+      ["Слова", "bydlet, pracovat, rodina, byt, úřad, lékař"],
+      ["Граматика", "Теперішній час: bydlím, pracuji, mám, potřebuji"],
+      ["Письмо", "Відповісти на: Jak jste se učil/a česky?"],
+      ["Говоріння", "Kde bydlíte? Kde pracujete? Proč se učíte česky?"]
+    ]
+  },
+  {
+    title:"День 2 — житло",
+    tasks:[
+      ["Слова", "byt, dům, pokoj, kuchyň, koupelna, nájem"],
+      ["Граматика", "Місцевий відмінок: v Praze, v Berouně, v bytě"],
+      ["Письмо", "Описати своє житло мінімум 5 речень"],
+      ["Говоріння", "Jak velký je váš byt? Kde chcete bydlet za 10 let?"]
+    ]
+  },
+  {
+    title:"День 3 — робота",
+    tasks:[
+      ["Слова", "zaměstnání, směna, šéf, výplata, dovolená"],
+      ["Граматика", "Час: ráno, odpoledne, večer, včera, zítra"],
+      ["Письмо", "E-mail начальнику: prosím o volno"],
+      ["Говоріння", "Co děláte v práci? Kdy začínáte pracovat?"]
+    ]
+  },
+  {
+    title:"День 4 — лікар",
+    tasks:[
+      ["Слова", "lékař, nemocnice, bolest, horečka, léky, objednat se"],
+      ["Граматика", "Chtěl bych + infinitiv"],
+      ["Письмо", "E-mail лікарю: chci se objednat"],
+      ["Говоріння", "Co děláte, když máte horečku?"]
+    ]
+  },
+  {
+    title:"День 5 — контроль",
+    tasks:[
+      ["Тест", "Повторити всі слова за 1–4 день"],
+      ["Письмо", "1 formulář + 1 e-mail"],
+      ["Говоріння", "Записати голосом 5 відповідей"],
+      ["Аналіз", "Виписати помилки і повторити"]
+    ]
+  }
+];
+
+
+const $ = (id) => document.getElementById(id);
+
+let state = JSON.parse(localStorage.getItem("a2trainer") || "{}");
+state = {
+  day: state.day || 1,
+  knownWords: state.knownWords || [],
+  quizCorrect: state.quizCorrect || 0,
+  quizTotal: state.quizTotal || 0,
+  completedDays: state.completedDays || 0,
+  speakingDone: state.speakingDone || 0,
+  wordIndex: state.wordIndex || 0,
+  quizIndex: state.quizIndex || 0,
+  writingIndex: state.writingIndex || 0,
+  speakingIndex: state.speakingIndex || 0
+};
+
+function save() {
+  localStorage.setItem("a2trainer", JSON.stringify(state));
+  renderProgress();
+}
+
+function renderProgress() {
+  const wordProgress = Math.min(state.knownWords.length / WORDS.length, 1);
+  const dayProgress = Math.min(state.completedDays / 30, 1);
+  const quizProgress = Math.min(state.quizCorrect / 30, 1);
+  const speakingProgress = Math.min(state.speakingDone / 30, 1);
+  const total = Math.round(((wordProgress + dayProgress + quizProgress + speakingProgress) / 4) * 100);
+  $("progressPercent").textContent = `${total}%`;
+}
+
+document.querySelectorAll(".tab").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".tab").forEach(b => b.classList.remove("active"));
+    document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+    btn.classList.add("active");
+    $(btn.dataset.view).classList.add("active");
+  });
+});
+
+function renderDaily() {
+  const plan = DAILY[(state.day - 1) % DAILY.length];
+  $("dayBadge").textContent = `Day ${state.day}`;
+  $("dailyPlan").innerHTML = `
+    <h3>${plan.title}</h3>
+    <ul class="plan-list">
+      ${plan.tasks.map(t => `<li><b>${t[0]}</b><span>${t[1]}</span></li>`).join("")}
+    </ul>
+  `;
+}
+
+$("completeDayBtn").addEventListener("click", () => {
+  state.completedDays = Math.max(state.completedDays, state.day);
+  state.day = Math.min(state.day + 1, 30);
+  save();
+  renderDaily();
+});
+
+function renderWord() {
+  const word = WORDS[state.wordIndex % WORDS.length];
+  $("wordCz").textContent = word.cz;
+  $("wordUa").textContent = "Натисни “Показати”";
+  $("wordUa").classList.add("muted-answer");
+  $("wordCounter").textContent = `${state.wordIndex % WORDS.length + 1}/${WORDS.length}`;
+}
+
+$("showWordBtn").addEventListener("click", () => {
+  const word = WORDS[state.wordIndex % WORDS.length];
+  $("wordUa").textContent = word.ua;
+  $("wordUa").classList.remove("muted-answer");
+});
+
+$("knownWordBtn").addEventListener("click", () => {
+  const word = WORDS[state.wordIndex % WORDS.length];
+  if (!state.knownWords.includes(word.cz)) state.knownWords.push(word.cz);
+  state.wordIndex = (state.wordIndex + 1) % WORDS.length;
+  save();
+  renderWord();
+});
+
+$("nextWordBtn").addEventListener("click", () => {
+  state.wordIndex = (state.wordIndex + 1) % WORDS.length;
+  save();
+  renderWord();
+});
+
+function renderQuiz() {
+  const item = QUIZ[state.quizIndex % QUIZ.length];
+  $("quizQuestion").textContent = item.q;
+  $("quizOptions").innerHTML = "";
+  $("quizFeedback").textContent = "";
+  $("quizFeedback").className = "feedback";
+  $("quizScore").textContent = `${state.quizCorrect}/${state.quizTotal}`;
+  item.options.forEach((option, idx) => {
+    const btn = document.createElement("button");
+    btn.className = "option";
+    btn.textContent = option;
+    btn.onclick = () => answerQuiz(idx, btn);
+    $("quizOptions").appendChild(btn);
+  });
+}
+
+function answerQuiz(idx, clicked) {
+  const item = QUIZ[state.quizIndex % QUIZ.length];
+  const buttons = document.querySelectorAll(".option");
+  buttons.forEach((b, i) => {
+    b.disabled = true;
+    if (i === item.answer) b.classList.add("correct");
+  });
+  state.quizTotal++;
+  if (idx === item.answer) {
+    state.quizCorrect++;
+    $("quizFeedback").textContent = `Правильно. ${item.explain}`;
+    $("quizFeedback").classList.add("good");
+  } else {
+    clicked.classList.add("wrong");
+    $("quizFeedback").textContent = `Неправильно. ${item.explain}`;
+    $("quizFeedback").classList.add("bad");
+  }
+  save();
+  $("quizScore").textContent = `${state.quizCorrect}/${state.quizTotal}`;
+}
+
+$("nextQuizBtn").addEventListener("click", () => {
+  state.quizIndex = (state.quizIndex + 1) % QUIZ.length;
+  save();
+  renderQuiz();
+});
+
+function countWords(text) {
+  return text.trim().split(/\s+/).filter(Boolean).length;
+}
+
+function renderWriting() {
+  const item = WRITING[state.writingIndex % WRITING.length];
+  $("writingPrompt").textContent = item.prompt;
+  $("writingRule").textContent = `Мінімум: ${item.min} слів`;
+  $("writingText").value = "";
+  $("wordCount").textContent = "0";
+  $("writingFeedback").textContent = "";
+  $("writingFeedback").className = "feedback";
+}
+
+$("writingText").addEventListener("input", () => {
+  $("wordCount").textContent = countWords($("writingText").value);
+});
+
+$("checkWritingBtn").addEventListener("click", () => {
+  const item = WRITING[state.writingIndex % WRITING.length];
+  const count = countWords($("writingText").value);
+  if (count >= item.min) {
+    $("writingFeedback").textContent = `Мінімум виконано: ${count} слів. Тепер перевір: чи є привітання, всі пункти завдання і підпис.`;
+    $("writingFeedback").className = "feedback good";
+  } else {
+    $("writingFeedback").textContent = `Мало слів: ${count}. Треба мінімум ${item.min}. Додай 1–2 прості речення.`;
+    $("writingFeedback").className = "feedback bad";
+  }
+});
+
+$("nextWritingBtn").addEventListener("click", () => {
+  state.writingIndex = (state.writingIndex + 1) % WRITING.length;
+  save();
+  renderWriting();
+});
+
+function renderSpeaking() {
+  const item = SPEAKING[state.speakingIndex % SPEAKING.length];
+  $("speakingQuestion").textContent = item.q;
+  $("speakingExample").textContent = item.ex;
+}
+
+$("nextSpeakingBtn").addEventListener("click", () => {
+  state.speakingIndex = (state.speakingIndex + 1) % SPEAKING.length;
+  save();
+  renderSpeaking();
+});
+
+$("markSpeakingBtn").addEventListener("click", () => {
+  state.speakingDone++;
+  save();
+  $("markSpeakingBtn").textContent = "Зараховано";
+  setTimeout(() => $("markSpeakingBtn").textContent = "Відповів уголос", 900);
+});
+
+$("resetBtn").addEventListener("click", () => {
+  if (confirm("Очистити весь прогрес?")) {
+    localStorage.removeItem("a2trainer");
+    location.reload();
+  }
+});
+
+renderProgress();
+renderDaily();
+renderWord();
+renderQuiz();
+renderWriting();
+renderSpeaking();
+
+</script>
+</body>
+</html>
