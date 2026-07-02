@@ -1,0 +1,1 @@
+Upload all files to GitHub Pages root: index.html, manifest.webmanifest, sw.js, icon.svg
